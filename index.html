@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seu Nome | Advocacia</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --wine:     #5B1A2A;
+      --wine-dk:  #3D0F1C;
+      --gold:     #B89A5E;
+      --gold-lt:  #D4B87A;
+      --cream:    #FAF6F0;
+      --white:    #FFFFFF;
+      --text:     #2E2020;
+      --muted:    #7A6060;
+      --border:   rgba(184,154,94,.25);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      color: var(--text);
+      background: var(--cream);
+      overflow-x: hidden;
+    }
+
+    /* ── NAVIGATION ── */
+    nav {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+      background: rgba(61,15,28,.96);
+      backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%;
+      height: 72px;
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--gold-lt);
+      letter-spacing: .08em;
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--white); font-weight: 300; }
+
+    nav ul {
+      list-style: none;
+      display: flex; gap: 2.4rem;
+    }
+    nav ul a {
+      text-decoration: none;
+      font-size: .82rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.75);
+      transition: color .25s;
+    }
+    nav ul a:hover { color: var(--gold-lt); }
+
+    .nav-cta {
+      background: var(--gold);
+      color: var(--wine-dk) !important;
+      padding: .5rem 1.25rem;
+      border-radius: 2px;
+      transition: background .25s !important;
+    }
+    .nav-cta:hover { background: var(--gold-lt) !important; color: var(--wine-dk) !important; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      background:
+        linear-gradient(135deg, rgba(61,15,28,.88) 0%, rgba(91,26,42,.70) 55%, rgba(61,15,28,.55) 100%),
+        url('https://images.unsplash.com/photo-1505664194779-8beaceb93744?w=1600&q=80') center/cover no-repeat;
+      display: flex; align-items: center;
+      padding: 0 5%;
+    }
+
+    .hero-inner { max-width: 680px; padding-top: 72px; }
+
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: .75rem;
+      font-size: .72rem; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--gold-lt); margin-bottom: 1.6rem;
+      font-weight: 700;
+    }
+    .hero-eyebrow::before, .hero-eyebrow::after {
+      content: ''; display: block;
+      width: 36px; height: 1px;
+      background: var(--gold);
+    }
+
+    .hero-inner h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 5.5vw, 4.4rem);
+      font-weight: 300;
+      line-height: 1.12;
+      color: var(--white);
+      margin-bottom: 1.4rem;
+    }
+    .hero-inner h1 em {
+      font-style: italic; color: var(--gold-lt);
+    }
+
+    .hero-inner p {
+      font-size: 1.05rem; font-weight: 300; line-height: 1.75;
+      color: rgba(255,255,255,.80);
+      max-width: 520px;
+      margin-bottom: 2.8rem;
+    }
+
+    .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--wine-dk);
+      padding: .9rem 2.2rem;
+      border-radius: 2px;
+      font-size: .83rem; font-weight: 700; letter-spacing: .12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background .25s, transform .2s;
+    }
+    .btn-primary:hover { background: var(--gold-lt); transform: translateY(-2px); }
+
+    .btn-outline {
+      border: 1px solid rgba(255,255,255,.45);
+      color: var(--white);
+      padding: .9rem 2.2rem;
+      border-radius: 2px;
+      font-size: .83rem; font-weight: 700; letter-spacing: .12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: border-color .25s, color .25s, transform .2s;
+    }
+    .btn-outline:hover { border-color: var(--gold-lt); color: var(--gold-lt); transform: translateY(-2px); }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      background: var(--wine-dk);
+      display: flex; justify-content: center; flex-wrap: wrap;
+      gap: 0;
+    }
+    .stat {
+      display: flex; align-items: center; justify-content: center; flex-direction: column;
+      padding: 2.2rem 3.5rem;
+      border-right: 1px solid rgba(184,154,94,.2);
+      min-width: 200px;
+    }
+    .stat:last-child { border-right: none; }
+    .stat-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem; font-weight: 500;
+      color: var(--gold-lt);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: .72rem; letter-spacing: .16em; text-transform: uppercase;
+      color: rgba(255,255,255,.55);
+      margin-top: .4rem;
+      font-weight: 700;
+    }
+
+    /* ── SECTION COMMONS ── */
+    section { padding: 100px 5%; }
+
+    .section-label {
+      display: inline-flex; align-items: center; gap: .65rem;
+      font-size: .68rem; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--gold); font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    .section-label::before {
+      content: ''; display: block; width: 28px; height: 1px;
+      background: var(--gold);
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 400; line-height: 1.18;
+      color: var(--wine-dk);
+      margin-bottom: 1.2rem;
+    }
+    .section-title em { font-style: italic; color: var(--wine); }
+
+    .section-sub {
+      font-size: 1rem; font-weight: 300; line-height: 1.8;
+      color: var(--muted); max-width: 560px;
+    }
+
+    /* ── ABOUT ── */
+    #sobre {
+      background: var(--white);
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: center;
+    }
+
+    .about-img-wrap {
+      position: relative;
+    }
+    .about-img-wrap img {
+      width: 100%; border-radius: 2px;
+      display: block;
+      filter: sepia(.08);
+    }
+    .about-img-accent {
+      position: absolute;
+      bottom: -24px; right: -24px;
+      width: 55%; height: 55%;
+      border: 2px solid var(--gold);
+      border-radius: 2px;
+      pointer-events: none;
+    }
+    .about-img-badge {
+      position: absolute;
+      top: 24px; left: -28px;
+      background: var(--wine-dk);
+      color: var(--gold-lt);
+      padding: 1rem 1.4rem;
+      border-left: 3px solid var(--gold);
+      font-family: 'Cormorant Garamond', serif;
+    }
+    .about-img-badge strong { font-size: 2rem; display: block; line-height: 1; }
+    .about-img-badge span  { font-size: .7rem; letter-spacing: .15em; text-transform: uppercase; font-weight: 300; font-family: 'Lato', sans-serif; }
+
+    .about-content .divider {
+      width: 60px; height: 1px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      margin: 1.6rem 0;
+    }
+
+    .about-highlight {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.18rem; font-style: italic;
+      color: var(--wine);
+      line-height: 1.6;
+      padding-left: 1.2rem;
+      border-left: 2px solid var(--gold);
+      margin: 1.8rem 0;
+    }
+
+    .oab-badge {
+      display: inline-flex; align-items: center; gap: .6rem;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      padding: .6rem 1.2rem;
+      border-radius: 2px;
+      margin-top: 1.6rem;
+    }
+    .oab-badge span:first-child {
+      font-size: .68rem; letter-spacing: .15em; text-transform: uppercase;
+      color: var(--muted); font-weight: 700;
+    }
+    .oab-badge span:last-child {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem; font-weight: 600;
+      color: var(--wine-dk);
+    }
+
+    /* ── ÁREAS ── */
+    #areas {
+      background: var(--cream);
+    }
+    .areas-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin-top: 4rem;
+    }
+
+    .area-card {
+      background: var(--white);
+      padding: 3rem 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform .3s;
+    }
+    .area-card::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0;
+      width: 100%; height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--wine));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform .35s;
+    }
+    .area-card:hover { transform: translateY(-5px); }
+    .area-card:hover::after { transform: scaleX(1); }
+
+    .area-icon {
+      width: 52px; height: 52px;
+      background: var(--cream);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.6rem;
+      font-size: 1.5rem;
+    }
+
+    .area-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem; font-weight: 500;
+      color: var(--wine-dk);
+      margin-bottom: .8rem;
+    }
+
+    .area-card p {
+      font-size: .92rem; line-height: 1.75;
+      color: var(--muted); font-weight: 300;
+    }
+
+    .area-card ul {
+      list-style: none; margin-top: 1.2rem;
+    }
+    .area-card ul li {
+      font-size: .84rem; color: var(--muted);
+      padding: .35rem 0;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: .5rem;
+    }
+    .area-card ul li::before {
+      content: '—';
+      color: var(--gold); font-size: .7rem;
+    }
+
+    /* ── DEPOIMENTOS ── */
+    #depoimentos {
+      background: var(--wine-dk);
+      text-align: center;
+    }
+    #depoimentos .section-title { color: var(--white); }
+    #depoimentos .section-title em { color: var(--gold-lt); }
+    #depoimentos .section-label { color: var(--gold-lt); }
+    #depoimentos .section-label::before { background: var(--gold-lt); }
+
+    .testimonials {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem;
+      margin-top: 4rem;
+    }
+    .testimonial {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(184,154,94,.18);
+      padding: 2.4rem 2rem;
+      border-radius: 2px;
+      text-align: left;
+    }
+    .testimonial-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.5rem; line-height: .7;
+      color: var(--gold); opacity: .5;
+      display: block; margin-bottom: 1rem;
+    }
+    .testimonial p {
+      font-size: .95rem; line-height: 1.8;
+      color: rgba(255,255,255,.70); font-weight: 300;
+      font-style: italic;
+    }
+    .testimonial-author {
+      margin-top: 1.5rem;
+      display: flex; align-items: center; gap: .75rem;
+    }
+    .author-dot {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, var(--gold), var(--wine));
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; font-weight: 600;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+    .author-info strong {
+      display: block; font-size: .88rem;
+      color: var(--gold-lt);
+    }
+    .author-info span {
+      font-size: .75rem; color: rgba(255,255,255,.45);
+      letter-spacing: .08em;
+    }
+
+    /* ── CONTATO ── */
+    #contato {
+      background: var(--white);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+      align-items: start;
+    }
+
+    .contact-info h2 { margin-bottom: 1rem; }
+
+    .contact-items { margin-top: 2.8rem; }
+    .contact-item {
+      display: flex; align-items: flex-start; gap: 1.2rem;
+      margin-bottom: 2rem;
+    }
+    .contact-item-icon {
+      width: 44px; height: 44px; flex-shrink: 0;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .contact-item-text span {
+      display: block; font-size: .7rem;
+      letter-spacing: .16em; text-transform: uppercase;
+      color: var(--gold); font-weight: 700;
+      margin-bottom: .25rem;
+    }
+    .contact-item-text a,
+    .contact-item-text p {
+      font-size: 1rem; color: var(--text); text-decoration: none;
+      font-weight: 400; transition: color .2s;
+    }
+    .contact-item-text a:hover { color: var(--wine); }
+
+    .contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
+
+    .form-group { display: flex; flex-direction: column; }
+    .form-group label {
+      font-size: .72rem; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--muted); font-weight: 700; margin-bottom: .5rem;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      padding: .9rem 1.1rem;
+      border-radius: 2px;
+      font-family: 'Lato', sans-serif;
+      font-size: .95rem; color: var(--text);
+      outline: none;
+      transition: border-color .25s;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--gold); }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+
+    .form-group textarea { resize: vertical; min-height: 130px; }
+
+    .form-submit {
+      background: var(--wine);
+      color: var(--white);
+      padding: 1rem 2.4rem;
+      border: none;
+      border-radius: 2px;
+      font-family: 'Lato', sans-serif;
+      font-size: .83rem; font-weight: 700; letter-spacing: .12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      align-self: flex-start;
+      transition: background .25s, transform .2s;
+    }
+    .form-submit:hover { background: var(--wine-dk); transform: translateY(-2px); }
+
+    .whatsapp-float {
+      display: inline-flex; align-items: center; gap: .8rem;
+      background: #25D366;
+      color: var(--white);
+      padding: .75rem 1.6rem;
+      border-radius: 50px;
+      font-weight: 700; font-size: .88rem;
+      text-decoration: none;
+      margin-top: 2rem;
+      transition: background .25s, transform .2s;
+    }
+    .whatsapp-float:hover { background: #1ebe5a; transform: translateY(-2px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--wine-dk);
+      padding: 3.5rem 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1.5rem;
+    }
+
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; font-weight: 500;
+      color: var(--gold-lt);
+      letter-spacing: .08em;
+    }
+    .footer-logo span { color: rgba(255,255,255,.55); font-weight: 300; }
+
+    footer p {
+      font-size: .78rem; color: rgba(255,255,255,.35);
+      text-align: center;
+    }
+
+    .footer-oab {
+      font-size: .78rem; color: rgba(255,255,255,.45);
+      text-align: right;
+    }
+
+    /* ── ORNAMENT DIVIDER ── */
+    .ornament {
+      text-align: center;
+      color: var(--gold);
+      font-size: .9rem;
+      letter-spacing: .6em;
+      opacity: .5;
+      margin: 0 0 3.5rem;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      #sobre, #contato { grid-template-columns: 1fr; gap: 50px; }
+      .about-img-badge { left: 16px; }
+      .areas-grid { grid-template-columns: 1fr; }
+      .testimonials { grid-template-columns: 1fr; }
+      .stats-bar { flex-direction: column; align-items: center; }
+      .stat { border-right: none; border-bottom: 1px solid rgba(184,154,94,.2); width: 100%; }
+      .stat:last-child { border-bottom: none; }
+      nav ul { display: none; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ─────────────────────────────── -->
+<nav>
+  <a class="nav-logo" href="#hero">Seu <span>nome</span></a>
+  <ul>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#areas">Áreas</a></li>
+    <li><a href="#depoimentos">Depoimentos</a></li>
+    <li><a href="#contato" class="nav-cta">Contato</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ─────────────────────────────────── -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Advocacia &amp; Assessoria Jurídica</div>
+    <h1>
+      Defesa firme.<br/>
+      Estratégia <em>inteligente.</em>
+    </h1>
+    <p>
+      Há 15 anos atuando nas esferas cível, trabalhista e criminal, com rigor técnico, dedicação e humanidade para defender seus direitos com excelência.
+    </p>
+    <div class="btn-group">
+      <a href="#contato" class="btn-primary">Fale Comigo</a>
+      <a href="#areas" class="btn-outline">Áreas de Atuação</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── STATS BAR ──────────────────────────────── -->
+<div class="stats-bar">
+  <div class="stat">
+    <span class="stat-number">15+</span>
+    <span class="stat-label">Anos de Experiência</span>
+  </div>
+  <div class="stat">
+    <span class="stat-number">3</span>
+    <span class="stat-label">Áreas de Atuação</span>
+  </div>
+  <div class="stat">
+    <span class="stat-number">OAB</span>
+    <span class="stat-label">165.407 — Habilitada</span>
+  </div>
+  <div class="stat">
+    <span class="stat-number">100%</span>
+    <span class="stat-label">Comprometimento</span>
+  </div>
+</div>
+
+<!-- ── SOBRE ──────────────────────────────────── -->
+<section id="sobre">
+  <div class="about-img-wrap">
+    <img
+      src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=700&q=80"
+      alt="Sabrina M. Sambiase — Advogada"
+    />
+    <div class="about-img-accent"></div>
+    <div class="about-img-badge">
+      <strong>15</strong>
+      <span>Anos de Trajetória</span>
+    </div>
+  </div>
+
+  <div class="about-content">
+    <div class="section-label">Sobre a Advogada</div>
+    <h2 class="section-title">
+      Seu <em> nome</em>
+    </h2>
+    <div class="divider"></div>
+    <p class="section-sub">
+      Advogada com sólida formação e vasta experiência prática nas áreas cível, trabalhista e criminal.
+      Ao longo de 15 anos de carreira, construiu uma trajetória marcada pela seriedade, pelo rigor técnico
+      e por uma escuta atenta e cuidadosa de cada cliente.
+    </p>
+    <blockquote class="about-highlight">
+      "Cada caso carrega uma história única — e meu compromisso é entender profundamente essa história
+      para construir a melhor estratégia jurídica possível."
+    </blockquote>
+    <p style="font-size:.94rem; line-height:1.8; color:var(--muted); font-weight:300;">
+      Com atuação focada no Rio de Janeiro, Sabrina M. Sambiase une o saber jurídico à sensibilidade humana,
+      oferecendo acompanhamento personalizado em todas as fases processuais. Sua abordagem equilibra a firmeza
+      necessária para defender direitos com a empatia indispensável para compreender cada realidade.
+    </p>
+    <div class="oab-badge">
+      <span>OAB/RJ</span>
+      <span>000.000</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── ÁREAS ──────────────────────────────────── -->
+<section id="areas">
+  <div style="text-align:center; max-width:600px; margin: 0 auto 0;">
+    <div class="section-label">Expertise Jurídica</div>
+    <h2 class="section-title">Áreas de <em>Atuação</em></h2>
+    <p class="section-sub" style="margin: 0 auto;">
+      Atendimento especializado nas principais esferas do direito, com experiência e preparo técnico
+      para conduzir seu caso com segurança.
+    </p>
+  </div>
+
+  <div class="areas-grid">
+    <div class="area-card">
+      <div class="area-icon">⚖️</div>
+      <h3>Direito Cível</h3>
+      <p>Proteção dos seus direitos nas relações particulares, familiares e patrimoniais.</p>
+      <ul>
+        <li>Ações indenizatórias</li>
+        <li>Direito de família e sucessões</li>
+        <li>Contratos e obrigações</li>
+        <li>Responsabilidade civil</li>
+        <li>Posse e propriedade</li>
+      </ul>
+    </div>
+    <div class="area-card">
+      <div class="area-icon">🏛️</div>
+      <h3>Direito Trabalhista</h3>
+      <p>Defesa dos direitos do trabalhador e assessoria a empregadores com segurança jurídica.</p>
+      <ul>
+        <li>Rescisão e verbas rescisórias</li>
+        <li>Assédio moral e sexual</li>
+        <li>Acidentes de trabalho</li>
+        <li>Reconhecimento de vínculo</li>
+        <li>Negociações coletivas</li>
+      </ul>
+    </div>
+    <div class="area-card">
+      <div class="area-icon">🛡️</div>
+      <h3>Direito Criminal</h3>
+      <p>Defesa técnica e estratégica em todas as fases do processo penal, preservando sua liberdade e dignidade.</p>
+      <ul>
+        <li>Defesa criminal plena</li>
+        <li>Habeas corpus</li>
+        <li>Crimes contra honra</li>
+        <li>Crimes patrimoniais</li>
+        <li>Execução penal</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ── DEPOIMENTOS ────────────────────────────── -->
+<section id="depoimentos">
+  <div class="section-label">Depoimentos</div>
+  <h2 class="section-title">O que dizem <em>meus clientes</em></h2>
+  <div class="ornament">❧ ❧ ❧</div>
+
+  <div class="testimonials">
+    <div class="testimonial">
+      <span class="testimonial-quote">"</span>
+      <p>
+        A seu nome foi fundamental no meu processo trabalhista. Além de explicar tudo com clareza,
+        manteve-me sempre informada e conquistou um resultado que eu nem esperava. Profissional incrível.
+      </p>
+      <div class="testimonial-author">
+        <div class="author-dot">A</div>
+        <div class="author-info">
+          <strong>Ana Paula R.</strong>
+          <span>Direito Trabalhista</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial">
+      <span class="testimonial-quote">"</span>
+      <p>
+        Contratei a seu Nome para um caso criminal delicado e fiquei impressionado com o preparo técnico
+        e a dedicação. Ela transmite segurança em cada etapa e defende com muita competência.
+      </p>
+      <div class="testimonial-author">
+        <div class="author-dot">M</div>
+        <div class="author-info">
+          <strong>Marcos T.</strong>
+          <span>Direito Criminal</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial">
+      <span class="testimonial-quote">"</span>
+      <p>
+        Profissional extremamente capaz e humana. Resolveu meu divórcio da forma mais tranquila possível,
+        com muita sensibilidade. Recomendo de olhos fechados a todos que precisam de um bom advogado.
+      </p>
+      <div class="testimonial-author">
+        <div class="author-dot">C</div>
+        <div class="author-info">
+          <strong>Carla M.</strong>
+          <span>Direito Cível — Família</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTATO ────────────────────────────────── -->
+<section id="contato">
+  <div class="contact-info">
+    <div class="section-label">Entre em Contato</div>
+    <h2 class="section-title">Agende uma <em>Consulta</em></h2>
+    <p class="section-sub">
+      O primeiro passo para resolver sua questão jurídica começa com uma conversa. Entre em contato
+      e agende sua consulta com confidencialidade e atenção.
+    </p>
+
+    <div class="contact-items">
+      <div class="contact-item">
+        <div class="contact-item-icon">📱</div>
+        <div class="contact-item-text">
+          <span>Telefone / WhatsApp</span>
+          <a href="https://wa.me/0000000000">(00) 00000-0000</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">✉️</div>
+        <div class="contact-item-text">
+          <span>E-mail</span>
+          <a href="mailto:000000@0000.com">000000@0000.com</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">⚖️</div>
+        <div class="contact-item-text">
+          <span>OAB/RJ</span>
+          <p>000.000</p>
+        </div>
+      </div>
+    </div>
+
+    <a href="https://wa.me/5521996275465" class="whatsapp-float" target="_blank">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+      Chamar no WhatsApp
+    </a>
+  </div>
+
+  <form class="contact-form" onsubmit="handleSubmit(event)">
+    <div class="form-row">
+      <div class="form-group">
+        <label>Nome completo</label>
+        <input type="text" placeholder="Seu nome" required />
+      </div>
+      <div class="form-group">
+        <label>Telefone</label>
+        <input type="tel" placeholder="(21) 9 0000-0000" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label>E-mail</label>
+      <input type="email" placeholder="seu@email.com" required />
+    </div>
+    <div class="form-group">
+      <label>Área de interesse</label>
+      <select>
+        <option value="" disabled selected>Selecione a área</option>
+        <option>Direito Cível</option>
+        <option>Direito Trabalhista</option>
+        <option>Direito Criminal</option>
+        <option>Outro</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Mensagem</label>
+      <textarea placeholder="Descreva brevemente o seu caso ou dúvida..."></textarea>
+    </div>
+    <button type="submit" class="form-submit">Enviar Mensagem</button>
+  </form>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────── -->
+<footer>
+  <div class="footer-logo">Seu  <span>nome</span></div>
+  <p>© 2025 seu nome Advocacia · Todos os direitos reservados</p>
+  <div class="footer-oab">OAB/RJ 000.000</div>
+</footer>
+
+<script>
+  // Smooth scroll + active nav
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  // Simple form handler
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.form-submit');
+    btn.textContent = 'Mensagem Enviada ✓';
+    btn.style.background = '#2e7d52';
+    setTimeout(() => {
+      btn.textContent = 'Enviar Mensagem';
+      btn.style.background = '';
+      e.target.reset();
+    }, 3500);
+  }
+
+  // Fade-in on scroll
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.area-card, .testimonial, .stat, .about-img-wrap, .about-content').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(28px)';
+    el.style.transition = 'opacity .6s ease, transform .6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
